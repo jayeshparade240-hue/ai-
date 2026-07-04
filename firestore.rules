@@ -1,0 +1,76 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper function to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Helper to check if the document belongs to the authenticated user
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Helper to check if the document field 'userId' matches the logged-in user
+    function matchesUserField() {
+      return isAuthenticated() && request.resource.data.userId == request.auth.uid;
+    }
+
+    function isExistingOwner() {
+      return isAuthenticated() && resource.data.userId == request.auth.uid;
+    }
+
+    // Users Collection rules
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    // Trips Collection
+    match /trips/{tripId} {
+      allow read, delete: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      allow create: if isAuthenticated() && matchesUserField();
+      allow update: if isAuthenticated() && isExistingOwner() && matchesUserField();
+    }
+
+    // Favorites Collection
+    match /favorites/{favId} {
+      allow read, delete: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      allow create: if isAuthenticated() && matchesUserField();
+      allow update: if isAuthenticated() && isExistingOwner() && matchesUserField();
+    }
+
+    // Chat History
+    match /chatHistory/{chatId} {
+      allow read, delete: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      allow create: if isAuthenticated() && matchesUserField();
+      allow update: if isAuthenticated() && isExistingOwner() && matchesUserField();
+    }
+
+    // Journal
+    match /journal/{journalId} {
+      allow read, delete: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      allow create: if isAuthenticated() && matchesUserField();
+      allow update: if isAuthenticated() && isExistingOwner() && matchesUserField();
+    }
+
+    // Itineraries (Public read for sharing, write by owner/creator)
+    match /itineraries/{itineraryId} {
+      allow read: if true;
+      allow delete: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      allow create: if isAuthenticated() && matchesUserField();
+      allow update: if isAuthenticated() && isExistingOwner() && matchesUserField();
+    }
+
+    // Local Events (Read by everyone, write only by authenticated users or admins)
+    match /localEvents/{eventId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+
+    // Experiences (Read by everyone, write only by authenticated users or admins)
+    match /experiences/{expId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "CultureCompass AI",
+  "description": "A premium AI travel assistant and cultural discovery platform powered by Gemini AI",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

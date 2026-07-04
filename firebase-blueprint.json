@@ -1,0 +1,156 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Stores user demographic and preferences",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Trip": {
+      "title": "Trip Plan",
+      "description": "Saves basic travel metadata for a user's trip",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "destination": { "type": "string" },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "budget": { "type": "number" },
+        "style": { "type": "string" },
+        "interests": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "destination", "startDate", "endDate"]
+    },
+    "Favorite": {
+      "title": "Saved Favorites",
+      "description": "Saves favorite eateries, attractions, or hidden gems to Firestore",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "placeId": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "description": { "type": "string" },
+        "rating": { "type": "number" },
+        "address": { "type": "string" },
+        "image": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "placeId", "name", "type"]
+    },
+    "ChatMessage": {
+      "title": "AI Travel Chat Message",
+      "description": "A single chat message in a travel assistant session",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "text": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "text", "timestamp"]
+    },
+    "Journal": {
+      "title": "Travel Journal Entry",
+      "description": "A personal post-trip record with notes, rating, and photos",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "destination": { "type": "string" },
+        "tripId": { "type": "string" },
+        "note": { "type": "string" },
+        "rating": { "type": "number" },
+        "photoUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "destination", "note", "rating"]
+    },
+    "Itinerary": {
+      "title": "AI Generated Itinerary",
+      "description": "The complete structured itinerary detail with daily timelines and tips",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "destination": { "type": "string" },
+        "daysCount": { "type": "number" },
+        "budgetBreakdown": { "type": "object" },
+        "days": { "type": "array" },
+        "packingSuggestions": { "type": "array" },
+        "safetyAdvice": { "type": "array" },
+        "travelTips": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "destination", "daysCount", "days"]
+    },
+    "LocalEvent": {
+      "title": "Local Pulse Event",
+      "description": "A cultural festival, market, or live performance near the destination",
+      "type": "object",
+      "properties": {
+        "destination": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "culturalContext": { "type": "string" },
+        "date": { "type": "string" },
+        "location": { "type": "string" }
+      },
+      "required": ["destination", "title", "description", "culturalContext"]
+    },
+    "Experience": {
+      "title": "Local Experience",
+      "description": "Curated experience card for a traveler connecting with authentic local things",
+      "type": "object",
+      "properties": {
+        "destination": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "hostName": { "type": "string" },
+        "price": { "type": "string" },
+        "contactPlaceholder": { "type": "string" }
+      },
+      "required": ["destination", "title", "description", "price"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Saves user demographic and settings"
+    },
+    "/trips/{tripId}": {
+      "schema": "Trip",
+      "description": "Saves brief trip itinerary metadata"
+    },
+    "/favorites/{favId}": {
+      "schema": "Favorite",
+      "description": "Saves favorite eateries, attractions, or hidden gems"
+    },
+    "/chatHistory/{chatId}": {
+      "schema": "ChatMessage",
+      "description": "Saves the context-aware travel chat history"
+    },
+    "/journal/{journalId}": {
+      "schema": "Journal",
+      "description": "Saves user post-trip memories, notes and ratings"
+    },
+    "/itineraries/{itineraryId}": {
+      "schema": "Itinerary",
+      "description": "Saves full generated itineraries for sharing and retrieval"
+    },
+    "/localEvents/{eventId}": {
+      "schema": "LocalEvent",
+      "description": "Local festivals and markets"
+    },
+    "/experiences/{expId}": {
+      "schema": "Experience",
+      "description": "Curated experiences to connect with locals"
+    }
+  }
+}
